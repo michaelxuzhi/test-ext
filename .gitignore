@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.example
+.env.test
+.vscode-test.mjs
+.vscodeignore
+CHANGELOG.md
+vsc-extension-quickstart.md
+.vscode/
+test/

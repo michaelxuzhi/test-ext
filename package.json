@@ -1,0 +1,74 @@
+{
+    "name": "test-ext",
+    "displayName": "test-ext",
+    "description": "测试",
+    "version": "0.0.1",
+    "publisher": "michaelxu",
+    "author": "michaelxu",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/xuzhi/test-ext.git"
+    },
+    "engines": {
+        "vscode": "^1.102.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [],
+    "main": "./src/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "test-ext.start-ext",
+                "title": "start-ext"
+            },
+            {
+                "command": "test-ext.stop-ext",
+                "title": "stop-ext"
+            },
+            {
+                "command": "test-ext.settinngs",
+                "title": "settings"
+            }
+        ],
+        "configuration": {
+            "title": "test-ext设置",
+            "properties": {
+                "test-ext.salary": {
+                    "type": "number",
+                    "default": 10000,
+                    "description": "月薪"
+                },
+                "test-ext.fakePos": {
+                    "type": "number",
+                    "default": 0,
+                    "description": "虚位插入位置"
+                },
+                "test-ext.fakeNum": {
+                    "type": "number",
+                    "default": 0,
+                    "description": "虚位插入数量"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "pretest": "npm run lint",
+        "test": "vscode-test"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.102.0",
+        "@types/mocha": "^10.0.10",
+        "@types/node": "22.x",
+        "eslint": "^9.32.0",
+        "@vscode/test-cli": "^0.0.11",
+        "@vscode/test-electron": "^2.5.2"
+    },
+    "keywords": [
+        "salary",
+        "实时计算月薪"
+    ]
+}
