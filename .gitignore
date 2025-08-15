@@ -9,3 +9,5 @@ CHANGELOG.md
 vsc-extension-quickstart.md
 .vscode/
 test/
+eslint.config.mjs
+jsconfig.json

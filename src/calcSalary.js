@@ -14,6 +14,7 @@ class CalcSalary {
         this.timer = setInterval(() => {
             this.updateSec();
         }, 1000);
+        this.updateSec();
         this.isRunnning = true;
     }
 
@@ -49,6 +50,7 @@ class CalcSalary {
         const passTS = this.curMonthInfo.nowDateTS - this.curMonthInfo.firstDateTS;
         const remainTS = this.curMonthInfo.lastDateTS - this.curMonthInfo.nowDateTS;
         const totalTS = this.curMonthInfo.lastDateTS - this.curMonthInfo.firstDateTS;
+        // console.log(passDate, remainDate, passTS, remainTS, totalTS);
         this.cd = {
             passDate,
             remainDate,
@@ -62,6 +64,7 @@ class CalcSalary {
         await this.getConfig();
         let secEarn = this.config.salary / (this.cd.totalTS / 1000);
         let hasEarn = (secEarn * (this.cd.passTS / 1000)).toFixed(3);
+        // console.log(secEarn, hasEarn);
         return hasEarn;
     }
 
@@ -70,6 +73,7 @@ class CalcSalary {
         let salary = Math.max(settingConfig.get('salary', 10000), 1);
         let fakePos = Math.max(settingConfig.get('fakePos', 0), 0);
         let fakeNum = Math.max(settingConfig.get('fakeNum', 0), 0);
+        // console.log(salary, fakePos, fakeNum);
         this.config = { salary, fakePos, fakeNum };
     }
 
@@ -89,12 +93,12 @@ class CalcSalary {
             100
         );
         this.statusBarItem.command = 'test-ext.settings';
-        this.statusBarItem.tooltip = '点击打开设置';
-        this.statusBarItem.show();
+        this.statusBarItem.tooltip = 'click to open setting page';
     }
 
     showSalary(hasEarn) {
-        this.statusBarItem.text = `工资: ${hasEarn}`;
+        this.statusBarItem.text = `earn: ${hasEarn}`;
+        this.statusBarItem.show();
     }
 
     insertFakeNum(hasEarn, fakePos, fakeNum) {
